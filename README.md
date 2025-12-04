@@ -18,6 +18,54 @@ bun run src/generate.ts --preset soft   # Friendly names: miro, lino, vero
 bun run src/generate.ts --preset techy  # Sharp names: trak, skel, plox
 ```
 
+## CSV Output
+
+For bulk domain checkers, use `--csv` to get comma-delimited output:
+
+```bash
+bun run src/generate.ts --csv
+bun run src/generate.ts --preset soft --csv
+```
+
+Output: `sone.ai,mone.ai,lini.ai,tini.ai,...`
+
+---
+
+## AI-Assisted Tuning
+
+This project includes a Cursor command for iterative, AI-driven optimization. The AI agent systematically explores configuration options, runs experiments, and refines the generator until output quality is excellent.
+
+### Usage
+
+In Cursor, run:
+
+```
+/improve-brand-generator
+```
+
+The agent follows a rigorous tuning loop:
+
+1. **Generate** — Run `bun run src/generate.ts` and review output
+2. **Evaluate** — Assess pronounceability, brandability, variety, and red flags
+3. **Diagnose** — Map problems to their likely causes
+4. **Adjust** — Modify config (`src/config/overrides.ts`) or algorithms (`src/scoring/`, `src/generation/`)
+5. **Repeat** — Continue until results meet quality targets
+
+### What It Optimizes For
+
+- Pronounceability and natural sound
+- Brandability ("would I use this?")
+- Template variety (no single pattern > 85%)
+- Zero real words or English fragments in output
+
+### Two Levels of Intervention
+
+**Config changes** (first resort): Toggle features, adjust weights, try different generation modes, tune phonotactics strictness.
+
+**Code changes** (when needed): Modify scoring algorithms, generation logic, filters, or phonotactic rules.
+
+The agent explores systematically — disabling features, switching algorithms, testing extreme configurations — to find the optimal setup rather than assuming the current config is best.
+
 ---
 
 ## Exploration Guide
@@ -120,7 +168,8 @@ src/
 ## Output
 
 - Console: Ranked list with scores and template patterns
-- `out.txt`: Just the domain names for bulk checking
+- `out.txt`: Just the domain names (one per line)
+- `--csv` flag: Comma-delimited output for bulk domain checkers
 
 ---
 
