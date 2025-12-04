@@ -1,0 +1,16 @@
+{
+  "name": "brandable-domain-generator",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate": "bun run src/generate.ts",
+    "generate:csv": "bun run src/generate.ts --csv"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
